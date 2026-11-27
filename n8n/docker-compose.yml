@@ -1,0 +1,25 @@
+# n8n for https://n8n.madarorbit.com
+# Lives on the server at /opt/n8n-madar. TLS and routing come from the existing
+# Caddy container (/root/n8n/Caddyfile), which proxies to 172.17.0.1:5678.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "172.17.0.1:5678:5678"
+    environment:
+      - N8N_HOST=n8n.madarorbit.com
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - WEBHOOK_URL=https://n8n.madarorbit.com/
+      - N8N_PROXY_HOPS=1
+      - N8N_RUNNERS_ENABLED=true
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - NODE_ENV=production
+      - GENERIC_TIMEZONE=Africa/Kigali
+      - TZ=Africa/Kigali
+    volumes:
+      - madar_n8n_data:/home/node/.n8n
+
+volumes:
+  madar_n8n_data:
