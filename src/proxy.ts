@@ -11,6 +11,8 @@ const PUBLIC_PREFIXES = [
   "/forgot-password",
   "/reset-password",
   "/api/auth/",
+  // The link preview picture: WhatsApp fetches it without a session.
+  "/opengraph-image.png",
 ];
 
 function isPublic(pathname: string): boolean {
