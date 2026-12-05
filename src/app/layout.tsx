@@ -3,6 +3,10 @@ import { SITE_ORIGIN, SITE_STYLES_VERSION } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Absolute URL for the link preview picture (app/opengraph-image.png): WhatsApp
+  // ignores relative ones, and SITE_ORIGIN is empty in production (same domain).
+  metadataBase: new URL(SITE_ORIGIN || "https://madarorbit.com"),
+  openGraph: { siteName: "Madar Hub", type: "website" },
   title: {
     default: "Membership | Madar Hub",
     template: "%s | Madar Hub",
