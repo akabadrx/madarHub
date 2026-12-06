@@ -62,7 +62,7 @@ function subscriptionPackage(sub: CrmSubscription): CrmPackage | null {
 }
 
 function subscriptionStatus(sub: CrmSubscription): MembershipPaymentInfo | null {
-  return getMembershipPaymentStatus(subscriptionPackage(sub), sub.lastPaymentDate, sub.lastPaymentAmount ?? 0);
+  return getMembershipPaymentStatus(subscriptionPackage(sub), sub.lastPaymentDate, sub.lastPaymentAmount ?? 0, new Date(), sub.billingDay);
 }
 
 export default async function DashboardPage({

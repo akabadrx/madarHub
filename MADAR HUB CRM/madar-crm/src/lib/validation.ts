@@ -50,6 +50,7 @@ export const subscriptionSchema = z.object({
   packageId: z.string().optional(),
   startDate: optionalDate,
   notes: z.string().trim().max(2000).optional(),
+  billingDay: z.coerce.number().int().min(1, "Billing day is 1 to 31").max(31, "Billing day is 1 to 31").optional(),
 });
 
 // Empty for a buyer or supplier without a TIN; otherwise RRA's nine digits.

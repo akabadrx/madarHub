@@ -13,6 +13,7 @@ export type PanelSubscription = {
   status: string;
   startDate: Date;
   notes: string | null;
+  billingDay: number | null;
   lastPaymentDate: Date | null;
   totalPaid: number;
   info: MembershipPaymentInfo | null;
@@ -30,6 +31,7 @@ function SubscriptionFields({ sub, packages }: { sub?: PanelSubscription; packag
       <div><label className="label">Name</label><input className="field" name="label" defaultValue={sub?.label ?? ""} placeholder="e.g. Zuna Logistics" /></div>
       <div><label className="label">Plan</label><select className="field" name="packageId" defaultValue={sub?.packageId ?? ""}><option value="">Custom amount (billed monthly)</option>{packages.map((pkg) => <option value={pkg.id} key={pkg.id}>{pkg.name}</option>)}</select></div>
       <div><label className="label">Start date</label><input className="field" type="date" name="startDate" defaultValue={dateInput(sub?.startDate ?? new Date())} /></div>
+      <div><label className="label">Billing day</label><input className="field" type="number" min={1} max={31} name="billingDay" defaultValue={sub?.billingDay ?? ""} placeholder="e.g. 14 — blank: a month after the last payment" /></div>
       <div><label className="label">Notes</label><input className="field" name="notes" defaultValue={sub?.notes ?? ""} placeholder="TIN, contact, anything staff should know" /></div>
     </div>
   );
@@ -58,7 +60,7 @@ export function SubscriptionsPanel({ leadId, subscriptions, packages }: { leadId
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold text-[#0b1f3a]">{sub.name}</p>
-                <p className="mt-0.5 text-xs text-slate-500">{sub.label ? `${sub.packageName ?? "Custom amount"} · ` : ""}Since {formatDate(sub.startDate)} · {formatRwf(sub.totalPaid)} paid</p>
+                <p className="mt-0.5 text-xs text-slate-500">{sub.label ? `${sub.packageName ?? "Custom amount"} · ` : ""}Since {formatDate(sub.startDate)} · {sub.billingDay ? `Due on day ${sub.billingDay} · ` : ""}{formatRwf(sub.totalPaid)} paid</p>
               </div>
               {sub.status !== "active" ? <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Cancelled</span> : sub.info ? <StatusBadge status={sub.info.status} /> : <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">Awaiting first payment</span>}
             </div>

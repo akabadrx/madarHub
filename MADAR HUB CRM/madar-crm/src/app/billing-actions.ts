@@ -64,7 +64,7 @@ function effectiveFrom(sub: LoadedSubscription, data: z.infer<typeof effective>)
     return data.effectiveDate;
   }
   const latest = sub.payments[0];
-  return getMembershipPaymentStatus(sub.package, latest?.paymentDate, latest?.amount)?.nextPaymentDate ?? new Date();
+  return getMembershipPaymentStatus(sub.package, latest?.paymentDate, latest?.amount, new Date(), sub.billingDay)?.nextPaymentDate ?? new Date();
 }
 
 async function writeOverride(

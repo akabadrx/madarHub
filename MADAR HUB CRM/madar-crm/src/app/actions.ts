@@ -199,9 +199,10 @@ export async function saveSubscription(formData: FormData) {
     packageId: optionalText(formData, "packageId"),
     startDate: optionalText(formData, "startDate"),
     notes: optionalText(formData, "notes"),
+    billingDay: optionalText(formData, "billingDay"),
   });
   const db = getDb();
-  const payload = { label: data.label || null, packageId: data.packageId || null, notes: data.notes || null, ...(data.startDate ? { startDate: data.startDate } : {}) };
+  const payload = { label: data.label || null, packageId: data.packageId || null, notes: data.notes || null, billingDay: data.billingDay ?? null, ...(data.startDate ? { startDate: data.startDate } : {}) };
 
   if (data.id) {
     const updated = await db.subscription.updateMany({ where: { id: data.id, leadId: data.leadId }, data: payload });
