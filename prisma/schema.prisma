@@ -331,6 +331,9 @@ model Subscription {
   // reminded, but keeps its payment history.
   status      String    @default("active")
   startDate   DateTime  @default(now())
+  // Fixed day of the month this subscription is due on (1-31; short months
+  // use their last day). Null: due one period after the latest payment.
+  billingDay  Int?
   cancelledAt DateTime?
   notes       String?
   // Set when a subscription with a price commitment ends early. The penalty

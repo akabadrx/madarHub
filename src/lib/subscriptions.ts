@@ -24,11 +24,11 @@ export function subscriptionName(sub: NamedSubscription): string {
  * against it — and the latest payment linked to it sets the due date.
  */
 export function getSubscriptionPaymentStatus(
-  sub: { package: { billingType: string; price: number } | null },
+  sub: { package: { billingType: string; price: number } | null; billingDay?: number | null },
   latestPayment: { paymentDate: Date; amount: number } | null | undefined,
   now: Date = new Date(),
 ): MembershipPaymentInfo | null {
-  return getMembershipPaymentStatus(sub.package, latestPayment?.paymentDate, latestPayment?.amount, now);
+  return getMembershipPaymentStatus(sub.package, latestPayment?.paymentDate, latestPayment?.amount, now, sub.billingDay);
 }
 
 export class AmbiguousSubscriptionError extends Error {

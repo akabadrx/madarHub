@@ -180,6 +180,7 @@ type BillingSubscription = {
   packageId: string | null;
   package: { price: number; billingType: string } | null;
   priceOverride: OverrideTerms | null;
+  billingDay?: number | null;
 };
 
 /**
@@ -190,7 +191,7 @@ type BillingSubscription = {
 export function describeBilling(sub: BillingSubscription, payments: BillingPayment[], acceptedVersions: string[], now = new Date()) {
   const standardTotal = sub.package ? saleAmountWithVat(sub.package.price) : null;
   const latest = payments[0];
-  const baseInfo = getMembershipPaymentStatus(sub.package, latest?.paymentDate, latest?.amount, now);
+  const baseInfo = getMembershipPaymentStatus(sub.package, latest?.paymentDate, latest?.amount, now, sub.billingDay);
   const renewalAmount = sub.package?.price ?? latest?.amount ?? 0;
   const o = sub.priceOverride;
   if (!o) return { standardTotal, info: baseInfo, renewalAmount, override: null };
@@ -314,7 +315,7 @@ export async function findLoyaltyOffer(db: Db, leadId: string, now = new Date())
       now,
     });
     if (!check.eligible) continue;
-    const info = getMembershipPaymentStatus(pkg, sub.payments[0]?.paymentDate, sub.payments[0]?.amount, now);
+    const info = getMembershipPaymentStatus(pkg, sub.payments[0]?.paymentDate, sub.payments[0]?.amount, now, sub.billingDay);
     const terms = loyaltyTerms(standardTotal);
     return {
       subscriptionId: sub.id,

@@ -38,7 +38,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
     const paid = lead.payments.filter((payment) => payment.subscriptionId === sub.id);
     const billing = describeBilling(sub, paid, sub.termsAcceptances.map((a) => a.termsVersion));
     if (sub.status === "active" || sub.terminatedAt) billingRows.push({ id: sub.id, name: subscriptionName(sub), status: sub.status, terminatedAt: sub.terminatedAt, penaltyAmount: sub.penaltyAmount, penaltyPaidAt: sub.penaltyPaidAt, billing: { subscriptionId: sub.id, packageId: sub.packageId, ...billing } });
-    return { id: sub.id, name: subscriptionName(sub), label: sub.label, packageId: sub.packageId, packageName: sub.package?.name ?? null, status: sub.status, startDate: sub.startDate, notes: sub.notes, lastPaymentDate: paid[0]?.paymentDate ?? null, totalPaid: paid.reduce((sum, payment) => sum + payment.amount, 0), info: sub.status === "active" ? billing.info : null };
+    return { id: sub.id, name: subscriptionName(sub), label: sub.label, packageId: sub.packageId, packageName: sub.package?.name ?? null, status: sub.status, startDate: sub.startDate, notes: sub.notes, billingDay: sub.billingDay, lastPaymentDate: paid[0]?.paymentDate ?? null, totalPaid: paid.reduce((sum, payment) => sum + payment.amount, 0), info: sub.status === "active" ? billing.info : null };
   });
   const subscriptionNames = new Map(subscriptions.map((sub) => [sub.id, sub.name]));
   const subscriptionOptions = subscriptions.filter((sub) => sub.status === "active").map((sub) => ({ id: sub.id, name: sub.name, leadId: lead.id }));

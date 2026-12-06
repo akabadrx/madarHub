@@ -33,6 +33,32 @@ export type MembershipPaymentInfo = {
   daysUntilSuspension: number;
 };
 
+/**
+ * The date of the member's billing day closest to `date`, so a subscription
+ * with a fixed day (say the 14th) stays on it whether the last payment came
+ * early or late. Short months use their last day.
+ * shortcut: a payment more than about two weeks off the day can land the due
+ * date in the neighbouring month; re-set the day on that subscription if so.
+ */
+export function onBillingDay(date: Date, billingDay: number): Date {
+  let best = date;
+  let bestGap = Infinity;
+  for (const shift of [-1, 0, 1]) {
+    const candidate = new Date(date);
+    candidate.setDate(1);
+    candidate.setMonth(candidate.getMonth() + shift);
+    const lastDay = new Date(candidate.getFullYear(), candidate.getMonth() + 1, 0).getDate();
+    candidate.setDate(Math.min(billingDay, lastDay));
+    const gap = Math.abs(candidate.getTime() - date.getTime());
+    // "<=": an exact tie goes to the later date, the gentler one for the member.
+    if (gap <= bestGap) {
+      best = candidate;
+      bestGap = gap;
+    }
+  }
+  return best;
+}
+
 function addMonths(date: Date, months: number) {
   const result = new Date(date);
   result.setMonth(result.getMonth() + months);
@@ -59,13 +85,16 @@ export function getMembershipPaymentStatus(
   lastPaymentDate: Date | null | undefined,
   lastPaymentAmount: number = 0,
   now: Date = new Date(),
+  /** Fixed day of the month the subscription is due on; null keeps "one period after the last payment". */
+  billingDay?: number | null,
 ): MembershipPaymentInfo | null {
   if (!lastPaymentDate) return null;
   const periodMonths = pkg ? billingPeriodMonths(pkg.billingType) : 1;
   if (!periodMonths) return null;
   const renewalAmount = pkg?.price ?? lastPaymentAmount;
 
-  const nextPaymentDate = addMonths(lastPaymentDate, periodMonths);
+  const afterPeriod = addMonths(lastPaymentDate, periodMonths);
+  const nextPaymentDate = billingDay ? onBillingDay(afterPeriod, billingDay) : afterPeriod;
   const suspensionDate = addDays(nextPaymentDate, PAYMENT_GRACE_PERIOD_DAYS);
 
   if (now <= nextPaymentDate) {
