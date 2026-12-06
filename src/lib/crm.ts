@@ -47,6 +47,7 @@ export type CrmSubscription = {
   startDate: Date;
   lastPaymentDate: Date | null;
   lastPaymentAmount: number | null;
+  billingDay: number | null;
 };
 
 export type CrmPackage = {
@@ -115,7 +116,7 @@ export async function getPayments(leadId: string, limit = 12): Promise<CrmPaymen
  */
 export async function getSubscriptions(leadId: string): Promise<CrmSubscription[]> {
   return getDb().$queryRaw<CrmSubscription[]>`
-    SELECT s.id, s.label, s."startDate",
+    SELECT s.id, s.label, s."startDate", s."billingDay",
            pkg.name AS "packageName",
            CASE WHEN pkg.active THEN pkg.slug END AS "packageSlug",
            pkg.price, pkg."billingType",
