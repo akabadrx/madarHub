@@ -25,6 +25,7 @@ const QUICK_LINKS = [
 const POLICY_LINKS = [
   ["privacy.html", "Privacy Policy"],
   ["refund-policy.html", "Refund Policy"],
+  ["terms.html", "Terms & Conditions"],
 ];
 
 export function SiteFooter() {
