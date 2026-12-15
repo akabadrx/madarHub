@@ -1,0 +1,61 @@
+{
+  "name": "New email alert to Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "madar-new-email",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1f0c2d4-1b6e-4c3a-9a51-0d7e5b8f2c11",
+      "name": "Hostinger mail webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "5c2e9b7a-8d14-4f6b-b0a3-2e91c4d7f650"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "badrmemory-new-email",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "c9e5a3b7-2d8f-4a6c-b142-7f3e9d0a5c33",
+      "name": "badrmemory mail webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 200],
+      "webhookId": "9a4d1c6e-3b72-4e85-a0f9-6c8b2d5e1a74"
+    },
+    {
+      "parameters": {
+        "chatId": "PUT_YOUR_CHAT_ID_HERE",
+        "text": "={{ $prevNode.name === 'badrmemory mail webhook' ? 'Badr Academy' : 'Madar Hub' }}: new email reached, please check.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b7d3e8a1-4f2c-4b9d-8e60-3a5c1f9d7b22",
+      "name": "Send Telegram alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [240, 0]
+    }
+  ],
+  "connections": {
+    "Hostinger mail webhook": {
+      "main": [[{ "node": "Send Telegram alert", "type": "main", "index": 0 }]]
+    },
+    "badrmemory mail webhook": {
+      "main": [[{ "node": "Send Telegram alert", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  }
+}
